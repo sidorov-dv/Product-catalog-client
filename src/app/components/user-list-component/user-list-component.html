@@ -1,0 +1,57 @@
+<div class="p-6 bg-white rounded shadow">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-medium">Пользователи</h2>
+    <button
+      class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 cursor-pointer"
+      (click)="onAdd()"
+    >
+      Добавить пользователя
+    </button>
+  </div>
+  <ng-container *ngIf="users?.length; else EmptyTempl">
+    <div class="max-h-130 overflow-auto border rounded">
+      <table class="min-w-full divide-y">
+        <thead class="bg-gray-50 sticky top-0">
+        <tr>
+          <th class="px-4 py-2 text-left">Действия</th>
+          <th class="px-4 py-2 text-left">Логин</th>
+          <th class="px-4 py-2 text-left">Статус</th>
+          <th class="px-4 py-2 text-left">Роль</th>
+          <th class="px-4 py-2 text-left">Дата создания</th>
+        </tr>
+        </thead>
+        <tbody class="bg-white divide-y">
+        <tr *ngFor="let user of users">
+          <td class="px-4 py-2 text-left space-x-4">
+            <button class="text-indigo-600 cursor-pointer" (click)="onChangePassword(user._id)">
+              <fa-icon [icon]="faKey"/>
+            </button>
+            <button class="text-yellow-600 cursor-pointer" (click)="onToggleActive(user)">
+              <fa-icon *ngIf="!user.isActive" [icon]="faLock"/>
+              <fa-icon *ngIf="user.isActive" [icon]="faUnlock"/>
+            </button>
+            <button class="text-red-600 cursor-pointer" (click)="onDelete(user._id)">
+              <fa-icon [icon]="faUserMinus"/>
+            </button>
+          </td>
+          <td class="px-4 py-2">{{ user.login }}</td>
+          <td class="px-4 py-2 text-left">
+            <span [ngClass]="user.isActive ? 'text-green-600' : 'text-red-600'">
+              {{ user.isActive ? 'Активен' : 'Заблокирован' }}
+            </span>
+          </td>
+          <td class="px-4 py-2">{{ user.role }}</td>
+          <td class="px-4 py-2">{{ user.createdAt | date:'dd.MM.yyyy HH:mm' }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+</div>
+
+<ng-template #EmptyTempl>
+  <div class="flex justify-center text-lg font-bold">
+    <p>Список пользователей пуст</p>
+  </div>
+</ng-template>
+

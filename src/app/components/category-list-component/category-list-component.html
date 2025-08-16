@@ -1,0 +1,51 @@
+<div class="p-6 bg-white rounded shadow">
+
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-medium">Категории</h2>
+    <button
+      class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 cursor-pointer"
+      (click)="onAdd()"
+    >
+      Добавить категорию
+    </button>
+  </div>
+
+  <ng-container *ngIf="categories?.length; else EmptyTempl">
+    <div class="max-h-130 overflow-auto border rounded">
+      <table class="min-w-full divide-y">
+        <thead class="bg-gray-50 sticky top-0">
+        <tr>
+          <th class="px-4 py-2 text-left">Действия</th>
+          <th class="px-4 py-2 text-right">Название категории</th>
+        </tr>
+        </thead>
+        <tbody class="bg-white divide-y">
+        <tr *ngFor="let cat of categories">
+          <td class="px-4 py-2 text-left space-x-4">
+            <button
+              class="text-indigo-600 cursor-pointer"
+              (click)="onEdit(cat._id)"
+            >
+              <fa-icon [icon]="faPencil"/>
+            </button>
+            <button
+              class="text-red-600 cursor-pointer"
+              (click)="onDelete(cat._id)"
+            >
+              <fa-icon [icon]="faTrash"/>
+            </button>
+          </td>
+          <td class="px-4 py-2 text-right">{{ cat.name }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+</div>
+
+<ng-template #EmptyTempl>
+  <div class="flex justify-center text-lg font-bold">
+    <p>Список категорий пуст</p>
+  </div>
+</ng-template>
+

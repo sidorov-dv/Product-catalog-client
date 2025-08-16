@@ -1,0 +1,110 @@
+<div class="flex h-screen bg-gray-100">
+
+  <aside
+    [class.w-64]="!isCollapsed"
+    [class.w-24]="isCollapsed"
+    class="flex flex-col bg-white border-r border-gray-200 transition-width duration-300"
+  >
+    <div class="flex items-center justify-between py-2 px-4 border-b border-gray-200 h-16">
+      <div>
+        <fa-icon [icon]="faElementor" size="2x" [style]="{ 'color': 'green' }"/>
+      </div>
+      <button
+        class="p-1 rounded hover:bg-gray-100 cursor-pointer"
+        (click)="toggleSidebar()"
+      >
+        <fa-icon *ngIf="isCollapsed" [icon]="faArrowRight" class="text-gray-600 transition-transform duration-300"/>
+        <fa-icon *ngIf="!isCollapsed" [icon]="faArrowLeft" class="text-gray-600 transition-transform duration-300"/>
+      </button>
+    </div>
+
+    <nav class="flex-1 p-2 space-y-1">
+      <a
+        routerLink="/products"
+        class="flex items-center px-3 py-2 rounded hover:bg-gray-100"
+      >
+        <span *ngIf="!isCollapsed">Продукты</span>
+        <fa-icon *ngIf="isCollapsed" [icon]="faProductHunt"/>
+      </a>
+      <a
+        *ngIf="isNotSimple"
+        routerLink="/categories"
+        class="flex items-center px-3 py-2 rounded hover:bg-gray-100"
+      >
+        <span *ngIf="!isCollapsed">Категории</span>
+        <fa-icon *ngIf="isCollapsed" [icon]="faList"/>
+      </a>
+      <a
+        *ngIf="isAdmin"
+        routerLink="/users"
+        class="flex items-center px-3 py-2 rounded hover:bg-gray-100"
+      >
+        <span *ngIf="!isCollapsed">Пользователи</span>
+        <fa-icon *ngIf="isCollapsed" [icon]="faUsers"/>
+      </a>
+      <a
+        routerLink="/logs"
+        class="flex items-center px-3 py-2 rounded hover:bg-gray-100"
+      >
+        <span *ngIf="!isCollapsed">Логи</span>
+        <fa-icon *ngIf="isCollapsed" [icon]="faClipboardList"/>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="flex flex-col flex-1 overflow-hidden">
+
+    <header class="flex items-center justify-between bg-white px-6 py-4 border-b border-gray-200 h-16">
+      <div class="flex items-center space-x-4">
+        <button
+          class="md:hidden p-1 rounded hover:bg-gray-100"
+          (click)="toggleSidebar()"
+        >
+          <svg class="w-6 h-6 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M3 5h14M3 10h14M3 15h14" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <h1 class="text-2xl font-semibold text-gray-800">Каталог продуктов</h1>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <input
+          (blur)="resetSearchOnBlur($event)"
+          (input)="onInput($event)"
+          type="text"
+          placeholder="Поиск по названию продукта..."
+          class="hidden sm:block w-96 px-3 py-1 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+        />
+
+        <div class="relative">
+          <button
+            class="flex items-center space-x-2 hover:underline cursor-pointer"
+            (click)="openUserMenu = !openUserMenu"
+          >
+            <fa-icon [icon]="faUser"/>
+            <span class="text-gray-800">{{ user?.login }}</span>
+            <fa-icon *ngIf="!openUserMenu" [icon]="faAngleDown"/>
+            <fa-icon *ngIf="openUserMenu" [icon]="faAngleUp"/>
+          </button>
+          <div
+            *ngIf="openUserMenu"
+            class="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded border border-gray-200"
+          >
+            <button
+              class="w-full text-left px-4 py-2 hover:bg-gray-100"
+              (click)="logout()"
+            >
+              Выход
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-auto p-6">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div>
+
